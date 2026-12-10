@@ -10,6 +10,7 @@
 .env*.local
 !.env.example
 .envrc.local
+.direnv
 .biff.local
 .claude/settings.local.json
 .claude/settings.local.*
@@ -25,22 +26,19 @@
 .punt-labs/**/local/**
 .punt-labs/**/*.local.*
 .punt-labs/quarry/captures/
-# Ethos vendored registry: sessions/ and mission lock files are per-run
-# runtime churn (0700 dirs / flocks), never committed. missions/ is NOT
-# blanket-ignored here -- vox's own .gitignore tracks durable mission
-# records (contract.yaml, results.yaml, reflections.yaml, log.jsonl)
-# under .punt-labs/ethos/missions/ by design; only its lock files are
-# runtime noise (the mission-wide .create.lock is already covered by the
-# global **/.create.lock below; missions/**/.lock catches a per-mission
-# lock at any nesting depth, not just one level down).
+# Ethos mission lock files are per-run runtime churn, never committed.
+# missions/ is NOT blanket-ignored here -- vox's own .gitignore tracks
+# durable mission records (contract.yaml, results.yaml, reflections.yaml,
+# log.jsonl) under .punt-labs/ethos/missions/ by design. The mission-wide
+# .create.lock is covered by the global **/.create.lock below;
+# missions/**/.lock catches a per-mission lock at any nesting depth.
+# ethos owns its sessions/ entry: its storage upgrade removes that line
+# from every repo, so the template does not carry it.
 #
 # The rollout script's dedup exempts .punt-labs/ethos/ specifically
-# (unlike vox/quarry/lux, this policy is genuinely per-repo, not
-# universal -- see gitignore-canonical-rollout.sh) so a repo's own
-# broader or narrower .punt-labs/ethos/* rule survives rollout untouched.
-# This entry is only the minimal shared baseline for repos with no
-# custom policy of their own.
-.punt-labs/ethos/sessions/
+# (ethos policy is per-repo, not universal -- see
+# gitignore-canonical-rollout.sh) so a repo's own .punt-labs/ethos/* rule
+# survives rollout untouched.
 .punt-labs/ethos/missions/**/.lock
 .punt-labs/vox/ephemeral/
 .punt-labs/vox/vox.local.md
@@ -66,9 +64,6 @@
 .CLAUDE.md.lock
 .CLAUDE.md.punt-import.lock
 **/.create.lock
-
-# --- Beads (retired; Linear is the tracker) ---
-.beads/
 
 # --- Scratch / temp ---
 # .tmp/ is the repo-local TMPDIR (set via .envrc). We keep the directory but
