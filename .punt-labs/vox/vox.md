@@ -1,6 +1,7 @@
 ---
 notify: "y"
 provider: "elevenlabs"
-speak: "y"
-voice: "sarah"
+speak: "n"
+voice: "alice"
+model: "eleven_v3"
 ---
