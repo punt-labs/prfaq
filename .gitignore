@@ -35,8 +35,10 @@ CLAUDE.local.md
 # Never committed: .punt-labs/local/, the per-machine area. Ethos trace and
 # locks, quarry session captures and lux's display setting live there.
 #
-# Ethos forbids ignore rules inside .punt-labs/ethos/ (docs/storage-layout.md),
-# so this file has none, and the rollout removes any a repo adds.
+# Ethos writes private files only to .punt-labs/local/ and uses no ignore
+# rules inside .punt-labs/ethos/ (its docs/storage-layout.md and AGENTS.md),
+# so this file has none there, and the rollout removes any repo rule that
+# would hide a file ethos commits.
 .punt-labs/local/
 .punt-labs/**/*.local.*
 .punt-labs/vox/ephemeral/
@@ -170,10 +172,6 @@ timeline.xctimeline
 *.toc
 
 # === Repo-specific ===
-# Kept from this repo's earlier canonical block (not in the template).
-.punt-labs/**/local/**
-**/.create.lock
-
 # Binary assets (voice auditions, etc.)
 research/spike-voices/
 
