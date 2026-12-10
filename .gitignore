@@ -16,32 +16,35 @@
 .claude/settings.local.*
 .claude/mcp.local.json
 .mcp.local.json
+# Personal tool enablement imports from here (ethos, and quarry's next release).
+CLAUDE.local.md
 *.local
 *.local.*
 .*.local
 .*.local.*
 
-# --- Punt Labs runtime state (never commit) ---
-.punt-labs/local/
-.punt-labs/**/local/**
-.punt-labs/**/*.local.*
-.punt-labs/quarry/captures/
-# Ethos mission lock files are per-run runtime churn, never committed.
-# missions/ is NOT blanket-ignored here -- vox's own .gitignore tracks
-# durable mission records (contract.yaml, results.yaml, reflections.yaml,
-# log.jsonl) under .punt-labs/ethos/missions/ by design. The mission-wide
-# .create.lock is covered by the global **/.create.lock below;
-# missions/**/.lock catches a per-mission lock at any nesting depth.
-# ethos owns its sessions/ entry: its storage upgrade removes that line
-# from every repo, so the template does not carry it.
+# --- Punt Labs tool state ---
+# Each tool's own documentation decides what is shared.
 #
-# The rollout script's dedup exempts .punt-labs/ethos/ specifically
-# (ethos policy is per-repo, not universal -- see
-# gitignore-canonical-rollout.sh) so a repo's own .punt-labs/ethos/* rule
-# survives rollout untouched.
-.punt-labs/ethos/missions/**/.lock
+# Committed: everything under .punt-labs/<tool>/ and .punt-labs/ethos.yaml.
+# For ethos that is identities, teams, roles, talents, check sets and the
+# mission records (contracts, results, corrections, delegation records,
+# missions.jsonl). For the other tools it is the on/off marker, the guide and
+# shared config.
+#
+# Never committed: .punt-labs/local/, the per-machine area. Ethos trace and
+# locks, quarry session captures and lux's display setting live there.
+#
+# Ethos forbids ignore rules inside .punt-labs/ethos/ (docs/storage-layout.md),
+# so this file has none, and the rollout removes any a repo adds.
+.punt-labs/local/
+.punt-labs/**/*.local.*
 .punt-labs/vox/ephemeral/
 .punt-labs/vox/vox.local.md
+# Old locations, ignored until no machine has files there. Quarry 3.x wrote
+# captures to .punt-labs/quarry/captures/ (4.0.0 moved them to local/); lux
+# replaced .punt-labs/lux.md with local/lux/display.local.md.
+.punt-labs/quarry/captures/
 .punt-labs/lux.md
 
 # --- Claude Code runtime state ---
@@ -63,7 +66,6 @@
 *.punt-import.lock
 .CLAUDE.md.lock
 .CLAUDE.md.punt-import.lock
-**/.create.lock
 
 # --- Scratch / temp ---
 # .tmp/ is the repo-local TMPDIR (set via .envrc). We keep the directory but
@@ -168,6 +170,10 @@ timeline.xctimeline
 *.toc
 
 # === Repo-specific ===
+# Kept from this repo's earlier canonical block (not in the template).
+.punt-labs/**/local/**
+**/.create.lock
+
 # Binary assets (voice auditions, etc.)
 research/spike-voices/
 
