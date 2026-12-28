@@ -20,7 +20,6 @@ if [[ ! -f "$TEX_FILE" ]]; then
 fi
 
 # Workspace scratch directory (per CLAUDE.md: use .tmp/ not /tmp)
-SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 WORK_DIR="$(dirname "$TEX_FILE")/.tmp"
 mkdir -p "$WORK_DIR"
 
@@ -29,14 +28,11 @@ BLOCK_OUT="$WORK_DIR/docx_block_$$"
 trap 'rm -f "$SED_SCRIPT" "$BLOCK_OUT"' EXIT
 
 # ═══════════════════════════════════════════════════════════════════════
-# Pass 1: Scan labels, extract metadata, generate sed substitution script
+# Pass 1: Scan labels and generate sed substitution script
 # ═══════════════════════════════════════════════════════════════════════
 
 faq_ctr=0
 feat_ctr=0
-stage=""
-version_major=""
-version_minor=""
 
 while IFS= read -r line; do
   # Skip comment lines
@@ -58,14 +54,6 @@ while IFS= read -r line; do
       escaped=$(printf '%s' "$slug" | sed 's/[.[\/*^$]/\\&/g')
       echo "s|\\\\featureref{${escaped}}|Feature~${feat_ctr}|g" >> "$SED_SCRIPT"
     fi
-  fi
-
-  if [[ "$line" =~ \\prfaqstage\{([^}]+)\} ]]; then
-    stage="${BASH_REMATCH[1]}"
-  fi
-  if [[ "$line" =~ \\prfaqversion\{([^}]+)\}\{([^}]+)\} ]]; then
-    version_major="${BASH_REMATCH[1]}"
-    version_minor="${BASH_REMATCH[2]}"
   fi
 done < "$TEX_FILE"
 
