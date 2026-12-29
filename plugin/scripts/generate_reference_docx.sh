@@ -44,7 +44,6 @@ fi
 
 # Color constants matching prfaq-template.tex
 SECTION_BLUE="1B3A5C"
-ACCENT_GRAY="4A4A4A"
 # Font: Palatino Linotype (Windows), Palatino (macOS), Georgia (fallback)
 BODY_FONT="Palatino Linotype"
 
